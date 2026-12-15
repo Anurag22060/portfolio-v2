@@ -1,0 +1,19 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# Build output
+backend/target/
+frontend/dist/
+frontend/node_modules/
+
+# Logs
+*.log
