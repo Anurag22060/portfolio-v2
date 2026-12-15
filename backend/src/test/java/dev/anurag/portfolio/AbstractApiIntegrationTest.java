@@ -34,15 +34,15 @@ abstract class AbstractApiIntegrationTest {
 	}
 
 	@Test
-	void experienceShowsProgressionButHidesDraftBullets() throws Exception {
+	void experienceShowsProgressionAndConfirmedBullets() throws Exception {
 		mvc.perform(get("/api/v1/experience"))
 			.andExpect(status().isOk())
 			.andExpect(jsonPath("$[0].company").value("Cognizant"))
 			.andExpect(jsonPath("$[0].roles[0].title").value("Software Engineer"))
 			.andExpect(jsonPath("$[0].roles[0].endDate").doesNotExist())
 			.andExpect(jsonPath("$[0].roles.length()").value(3))
-			.andExpect(jsonPath("$[0].bullets.length()").value(0))
-			.andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("automation testing alongside"))))
+			.andExpect(jsonPath("$[0].bullets.length()").value(4))
+			.andExpect(jsonPath("$[0].bullets[0]").value(org.hamcrest.Matchers.startsWith("Developed and maintained Java")))
 			.andExpect(jsonPath("$.length()").value(3));
 	}
 
