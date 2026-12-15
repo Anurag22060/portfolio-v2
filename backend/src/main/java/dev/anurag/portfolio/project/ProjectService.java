@@ -28,7 +28,7 @@ public class ProjectService {
 
 	private static ProjectResponse toResponse(Project p) {
 		return new ProjectResponse(p.getSlug(), p.getName(), p.getTagline(), p.getDescription(), p.getLiveUrl(),
-				p.getRepoUrl(), p.getNote(), p.getTechnologies().stream().map(Technology::getName).toList(),
+				p.getRepoUrl(), p.getImageUrl(), p.getNote(), p.getTechnologies().stream().map(Technology::getName).toList(),
 				p.getHighlights().stream().map(ProjectHighlight::getText).toList());
 	}
 

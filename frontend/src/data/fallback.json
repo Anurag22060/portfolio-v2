@@ -1,0 +1,190 @@
+{
+  "profile": {
+    "fullName": "Anurag Sawal",
+    "headline": "Java Full Stack Developer / Software Engineer",
+    "email": "anuragsawal03@gmail.com",
+    "githubUrl": "https://github.com/Anurag22060",
+    "linkedinUrl": "https://www.linkedin.com/in/sawal-anurag22603/",
+    "education": [
+      {
+        "title": "B.E. Computer Engineering",
+        "institution": "Savitribai Phule Pune University",
+        "period": "2021 - 2025",
+        "score": "CGPA 8.96"
+      },
+      {
+        "title": "Higher Secondary Certificate (HSC)",
+        "institution": "Maharashtra State Board of Secondary and Higher Secondary Education (MSBSHSE)",
+        "period": "Feb 2021",
+        "score": "98.83%"
+      },
+      {
+        "title": "Secondary School Certificate (SSC)",
+        "institution": "Maharashtra State Board of Secondary and Higher Secondary Education (MSBSHSE)",
+        "period": "Mar 2019",
+        "score": "95.40%"
+      }
+    ],
+    "certifications": [
+      {
+        "name": "ServiceNow Certified Application Developer (CAD)",
+        "issuer": "ServiceNow"
+      },
+      {
+        "name": "Java",
+        "issuer": "NPTEL"
+      }
+    ]
+  },
+  "experience": [
+    {
+      "company": "Cognizant",
+      "kind": "JOB",
+      "roles": [
+        {
+          "title": "Software Engineer",
+          "startDate": "2026-09-16",
+          "endDate": null
+        },
+        {
+          "title": "Programmer Analyst Trainee",
+          "startDate": "2025-09",
+          "endDate": "2026-09-15"
+        },
+        {
+          "title": "Intern",
+          "startDate": "2025-05",
+          "endDate": "2025-09"
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "company": "Elite Software",
+      "kind": "INTERNSHIP",
+      "roles": [
+        {
+          "title": "Django Intern",
+          "startDate": "2024-01-02",
+          "endDate": "2024-02-15"
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "company": "AICTE / Edunet",
+      "kind": "INTERNSHIP",
+      "roles": [
+        {
+          "title": "AI-Cloud-Data Intern",
+          "startDate": "2024-07-08",
+          "endDate": "2024-08-05"
+        }
+      ],
+      "bullets": []
+    }
+  ],
+  "skills": [
+    {
+      "group": "Backend",
+      "skills": [
+        "Java",
+        "Spring Boot",
+        "Spring Data JPA",
+        "REST APIs"
+      ]
+    },
+    {
+      "group": "Frontend",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "group": "Database and tooling",
+      "skills": [
+        "PostgreSQL",
+        "Flyway",
+        "Maven",
+        "Git",
+        "GitHub Actions"
+      ]
+    },
+    {
+      "group": "Testing",
+      "skills": [
+        "JUnit 5",
+        "Testcontainers",
+        "Selenium",
+        "TestNG",
+        "Cucumber",
+        "Postman",
+        "Jira"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "slug": "buildora",
+      "name": "Buildora",
+      "tagline": "A planner with a deterministic plan engine (not LLM-based), built full stack.",
+      "description": "Java 21 / Spring Boot 3.5 backend with PostgreSQL and Flyway, and a React 19 / TypeScript / Vite / Tailwind 4 frontend using three.js. The plan engine is deterministic and covered by property-based tests.",
+      "liveUrl": "https://buildora-build.vercel.app",
+      "repoUrl": null,
+      "imageUrl": null,
+      "note": "The backend runs on a free tier, so the first request after idle can take 30-60 seconds while it wakes up.",
+      "technologies": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL",
+        "Flyway",
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "three.js",
+        "ArchUnit",
+        "jqwik",
+        "Bucket4j"
+      ],
+      "highlights": [
+        "ArchUnit-enforced hexagonal layering.",
+        "Deterministic plan engine tested with jqwik property tests.",
+        "Shared JSON schema contract tested on both backend and frontend.",
+        "Rotating refresh tokens.",
+        "Bucket4j rate limiting.",
+        "Browser-side export to PDF, SVG, PNG, DXF and GLB."
+      ]
+    },
+    {
+      "slug": "ai-mock-interview",
+      "name": "AI Mock Interview v2",
+      "tagline": "Mock interview practice that calls Gemini from a Spring Boot backend.",
+      "description": "Spring Boot 4.1 backend that calls Gemini over REST, with sign-in handled by Clerk (JWT verified through JWKS), a Next.js 15 frontend and a Neon PostgreSQL database.",
+      "liveUrl": "https://ai-interview-mock-v2.vercel.app",
+      "repoUrl": null,
+      "imageUrl": null,
+      "note": null,
+      "technologies": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL",
+        "TypeScript",
+        "Next.js",
+        "Gemini API",
+        "Clerk",
+        "Neon"
+      ],
+      "highlights": [
+        "The AI key stays on the server.",
+        "User identity is taken from the verified token, never from the request body.",
+        "Another user's data returns 404, not 403, so its existence is not revealed.",
+        "Per-user rate limit that answers with a Retry-After header.",
+        "51 tests that run with no network access."
+      ]
+    }
+  ]
+}

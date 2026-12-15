@@ -33,6 +33,8 @@ public class Project {
 
 	private String repoUrl;
 
+	private String imageUrl;
+
 	private String note;
 
 	private int sortOrder;
@@ -57,6 +59,7 @@ public class Project {
 	public String getDescription() { return description; }
 	public String getLiveUrl() { return liveUrl; }
 	public String getRepoUrl() { return repoUrl; }
+	public String getImageUrl() { return imageUrl; }
 	public String getNote() { return note; }
 	public List<Technology> getTechnologies() { return technologies; }
 	public List<ProjectHighlight> getHighlights() { return highlights; }
