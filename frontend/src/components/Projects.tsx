@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { Project } from '../types'
 import { ProjectCover } from './ProjectCover'
 import { Reveal } from './Reveal'
+import { Loop, Star } from './Doodles'
 import { Section } from './Section'
 import { Tilt } from './Tilt'
 
@@ -20,28 +21,29 @@ function ProjectRow({ project, index, onOpen }: { project: Project; index: numbe
   return (
     <article className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
       <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
-        <Tilt className="rounded-2xl">
+        <Tilt className="relative rounded-xl">
+          <span aria-hidden="true" className={`absolute -top-3 left-1/2 z-10 h-6 w-24 -translate-x-1/2 ${flip ? 'rotate-3' : '-rotate-3'} bg-butter/90 shadow-sm`} />
           <button
             type="button"
             onClick={onOpen}
             aria-label={`${project.name}: open details`}
-            className="block w-full overflow-hidden rounded-2xl border border-line bg-card shadow-2xl shadow-black/10"
+            className={`block w-full overflow-hidden rounded-xl border-2 border-fg bg-card shadow-[10px_10px_0_0_var(--accent)] ${flip ? 'rotate-1' : '-rotate-1'}`}
           >
             <ProjectCover project={project} className="aspect-[16/9] w-full" />
           </button>
         </Tilt>
       </div>
       <div className={`lg:col-span-5 ${flip ? 'lg:order-1' : ''}`}>
-        <p className="font-hand text-3xl text-accent">project {index + 1}</p>
-        <h3 className="mt-1 font-serif text-3xl tracking-tight sm:text-4xl">{project.name}</h3>
+        <p className="font-hand text-4xl text-accent">project {index + 1}</p>
+        <h3 className="display mt-1 text-4xl sm:text-5xl">{project.name}</h3>
         <p className="mt-4 text-lg leading-relaxed text-muted">{project.tagline}</p>
         <p className="mt-5 text-sm leading-relaxed text-muted/90">{project.technologies.slice(0, 7).join(' · ')}</p>
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-          <button type="button" onClick={onOpen} className="rounded-full bg-fg px-5 py-2.5 font-medium text-bg transition hover:bg-accent">
+          <button type="button" onClick={onOpen} className="rounded-full border-2 border-fg bg-fg px-5 py-2.5 font-semibold text-bg shadow-[3px_3px_0_0_var(--accent)] transition hover:-translate-y-0.5">
             How it works
           </button>
           {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent">
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="font-medium underline decoration-2 underline-offset-4 hover:text-accent">
               Open the live site ↗
             </a>
           )}
@@ -68,14 +70,14 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
       onClose={onClose}
       onClick={(e) => { if (e.target === ref.current) onClose() }}
       aria-labelledby="project-title"
-      className="m-auto max-h-[90svh] w-[min(46rem,calc(100%-2rem))] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-card p-0 text-fg shadow-2xl"
+      className="band-paper m-auto max-h-[90svh] w-[min(46rem,calc(100%-2rem))] overflow-y-auto overscroll-contain rounded-xl border-2 border-fg p-0 shadow-[10px_10px_0_0_var(--accent)]"
     >
       {project && (
         <div>
           <ProjectCover project={project} className="aspect-[16/7] w-full" />
           <div className="space-y-6 p-6 sm:p-8">
             <div className="flex items-start justify-between gap-4">
-              <h3 id="project-title" className="font-serif text-3xl tracking-tight sm:text-4xl">{project.name}</h3>
+              <h3 id="project-title" className="display text-3xl sm:text-4xl">{project.name}</h3>
               <button type="button" onClick={onClose} aria-label="Close" className="grid size-9 shrink-0 place-items-center rounded-full border border-line text-muted hover:border-accent hover:text-accent">✕</button>
             </div>
             <p className="text-lg text-muted">{project.description}</p>
@@ -112,7 +114,7 @@ export function Projects({ projects }: { projects: Project[] }) {
   const [openSlug, setOpenSlug] = useState<string | null>(null)
   const open = projects.find((p) => p.slug === openSlug) ?? null
   return (
-    <Section id="projects" no="01" title="Things I've built">
+    <Section id="projects" no="1" title="Things I've built" band="paper" decor={<><Star className="absolute top-16 right-10 hidden size-14 rotate-12 text-accent sm:block" /><Loop className="absolute bottom-24 left-4 hidden w-24 text-accent lg:block" /></>}>
       <div className="space-y-24 sm:space-y-32">
         {projects.map((p, i) => (
           <Reveal key={p.slug}>

@@ -41,9 +41,9 @@ function ThemeToggle() {
 export function Header({ name }: { name: string }) {
   const [open, setOpen] = useState(false)
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/75 backdrop-blur-md">
+    <header className="band-paper sticky top-0 z-40 border-b-2 border-ink/90 dark:border-line">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <a href="#top" className="font-serif text-lg tracking-tight">
+        <a href="#top" className="display text-xl">
           {name}<span className="text-accent">.</span>
         </a>
         <nav aria-label="Main" className="hidden items-center gap-7 text-sm text-muted md:flex">

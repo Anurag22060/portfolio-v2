@@ -1,6 +1,6 @@
 import { Html, OrbitControls, RoundedBox } from '@react-three/drei'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { MathUtils } from 'three'
 import type { Group } from 'three'
 
@@ -12,21 +12,9 @@ const LAYERS = [
   { label: 'Database', sub: 'PostgreSQL · Flyway' },
 ] as const
 
-const PALETTE = {
-  dark: { ui: '#ff8a4c', api: '#3b352e', db: '#6a5f52', detail: '#f4efe6' },
-  light: { ui: '#d9480f', api: '#2a251f', db: '#9c8c74', detail: '#fff8ee' },
-}
-type Colors = (typeof PALETTE)['dark']
-
-function useDark() {
-  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
-  useEffect(() => {
-    const obs = new MutationObserver(() => setDark(document.documentElement.classList.contains('dark')))
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
-    return () => obs.disconnect()
-  }, [])
-  return dark
-}
+// The hero band is always tomato, so the object uses a fixed palette that pops against it.
+const COLORS = { ui: '#ffcf3f', api: '#1b1713', db: '#fff3dc', detail: '#1b1713', apiDetail: '#fff3dc' }
+type Colors = typeof COLORS
 
 function Slab({ color, children }: { color: string; children?: React.ReactNode }) {
   return (
@@ -61,10 +49,10 @@ function Layer({ index, gap, open, colors }: { index: number; gap: React.RefObje
           {[-1.2, -0.6, 0, 0.6, 1.2].map((x) => (
             <mesh key={x} position={[x, 0.3, 0]}>
               <sphereGeometry args={[0.17, 24, 24]} />
-              <meshStandardMaterial color={x === 0 ? colors.ui : d} roughness={0.35} />
+              <meshStandardMaterial color={x === 0 ? colors.ui : colors.apiDetail} roughness={0.35} />
             </mesh>
           ))}
-          <RoundedBox args={[2.8, 0.05, 0.08]} radius={0.02} position={[0, 0.3, 0]}>{mat}</RoundedBox>
+          <RoundedBox args={[2.8, 0.05, 0.08]} radius={0.02} position={[0, 0.3, 0]}><meshStandardMaterial color={colors.apiDetail} roughness={0.5} /></RoundedBox>
         </Slab>
       )}
       {index === 2 && (
@@ -72,18 +60,18 @@ function Layer({ index, gap, open, colors }: { index: number; gap: React.RefObje
           {[0.27, 0.45, 0.63].map((y) => (
             <mesh key={y} position={[0, y, 0]}>
               <cylinderGeometry args={[1, 1, 0.14, 48]} />
-              <meshStandardMaterial color={d} roughness={0.5} />
+              <meshStandardMaterial color={colors.api} roughness={0.5} />
             </mesh>
           ))}
         </Slab>
       )}
       <Html position={[2.35, 0, 0]} style={{ pointerEvents: 'none' }} zIndexRange={[10, 0]}>
         <div
-          className="font-sans text-sm whitespace-nowrap text-fg transition-all duration-500"
+          className="font-sans text-sm font-semibold whitespace-nowrap text-ink transition-all duration-500"
           style={{ opacity: open ? 1 : 0, transform: `translateX(${open ? 0 : -8}px)` }}
         >
-          <span className="font-hand text-2xl text-accent">{LAYERS[index].label}</span>
-          <span className="ml-2 text-muted">{LAYERS[index].sub}</span>
+          <span className="font-hand text-3xl text-ink">{LAYERS[index].label}</span>
+          <span className="ml-2 text-ink/80">{LAYERS[index].sub}</span>
         </div>
       </Html>
     </group>
@@ -112,8 +100,7 @@ function Stack({ colors, animate }: { colors: Colors; animate: boolean }) {
 }
 
 export default function StackScene({ active, reduced, coarse }: { active: boolean; reduced: boolean; coarse: boolean }) {
-  const dark = useDark()
-  const colors = dark ? PALETTE.dark : PALETTE.light
+  const colors = COLORS
   return (
     <Canvas
       dpr={[1, 1.75]}
@@ -124,7 +111,7 @@ export default function StackScene({ active, reduced, coarse }: { active: boolea
     >
       <ambientLight intensity={0.9} />
       <directionalLight position={[5, 9, 6]} intensity={2.4} />
-      <directionalLight position={[-6, 2, -4]} intensity={0.7} color={dark ? '#ff9d66' : '#ffd2b0'} />
+      <directionalLight position={[-6, 2, -4]} intensity={0.7} color="#fff0d6" />
       <Stack colors={colors} animate={!reduced} />
       <OrbitControls
         enableZoom={false}
