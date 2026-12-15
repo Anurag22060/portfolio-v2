@@ -4,7 +4,7 @@ import type { Project } from '../types'
 /** Screenshot if the project has one, otherwise a generated cover (so new projects look good with zero design work). */
 export function ProjectCover({ project, className = '' }: { project: Project; className?: string }) {
   if (project.imageUrl) {
-    return <img src={project.imageUrl} alt={`${project.name} screenshot`} loading="lazy" className={`object-cover object-top ${className}`} />
+    return <img src={project.imageUrl} alt={`${project.name} screenshot`} width={1440} height={810} loading="lazy" decoding="async" className={`object-cover object-top ${className}`} />
   }
   const hue = hueFor(project.slug)
   return (
