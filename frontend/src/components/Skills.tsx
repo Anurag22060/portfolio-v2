@@ -4,17 +4,13 @@ import { Section } from './Section'
 
 export function Skills({ skills }: { skills: SkillGroup[] }) {
   return (
-    <Section id="skills" eyebrow="Skills" title="What I build with.">
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {skills.map((g, i) => (
-          <Reveal key={g.group} delay={i * 0.07} className="h-full">
-            <div className="h-full rounded-2xl border border-line bg-card p-6">
-              <h3 className="mb-4 font-serif text-xl tracking-tight">{g.group}</h3>
-              <ul className="flex flex-wrap gap-2">
-                {g.skills.map((s) => (
-                  <li key={s} className="rounded-full border border-line px-3 py-1 text-sm transition hover:border-accent hover:text-accent">{s}</li>
-                ))}
-              </ul>
+    <Section id="skills" no="03" title="Tools I use">
+      <div className="divide-y divide-line">
+        {skills.map((g) => (
+          <Reveal key={g.group}>
+            <div className="grid gap-2 py-6 first:pt-0 sm:grid-cols-[11rem_1fr] sm:gap-8">
+              <h3 className="font-serif text-xl tracking-tight">{g.group}</h3>
+              <p className="text-lg leading-relaxed text-muted">{g.skills.join(', ')}</p>
             </div>
           </Reveal>
         ))}

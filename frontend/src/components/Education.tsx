@@ -4,31 +4,31 @@ import { Section } from './Section'
 
 export function Education({ profile }: { profile: Profile }) {
   return (
-    <Section id="education" eyebrow="Education" title="Studies and certifications.">
-      <div className="grid gap-10 lg:grid-cols-[3fr_2fr]">
+    <Section id="education" no="04" title="School & certificates">
+      <div className="divide-y divide-line">
+        {profile.education.map((e) => (
+          <Reveal key={e.title}>
+            <div className="grid gap-x-8 gap-y-1 py-6 first:pt-0 sm:grid-cols-[11rem_1fr_auto]">
+              <span className="text-sm text-muted tabular-nums">{e.period}</span>
+              <div>
+                <h3 className="font-medium">{e.title}</h3>
+                <p className="text-sm text-muted">{e.institution}</p>
+              </div>
+              {e.score && <span className="font-serif text-xl text-accent">{e.score}</span>}
+            </div>
+          </Reveal>
+        ))}
         <Reveal>
-          <ul className="divide-y divide-line rounded-2xl border border-line bg-card">
-            {profile.education.map((e) => (
-              <li key={e.title} className="flex flex-wrap items-start justify-between gap-3 p-6">
-                <div>
-                  <h3 className="font-medium">{e.title}</h3>
-                  <p className="mt-1 text-sm text-muted">{e.institution}</p>
-                  <p className="mt-1 text-sm text-muted">{e.period}</p>
-                </div>
-                {e.score && <span className="rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent">{e.score}</span>}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <ul className="space-y-4">
-            {profile.certifications.map((c) => (
-              <li key={c.name} className="rounded-2xl border border-line bg-card p-6">
-                <p className="text-sm text-accent">{c.issuer}</p>
-                <h3 className="mt-1 font-serif text-xl tracking-tight">{c.name}</h3>
-              </li>
-            ))}
-          </ul>
+          <div className="grid gap-x-8 gap-y-2 py-6 sm:grid-cols-[11rem_1fr]">
+            <span className="text-sm text-muted">Certificates</span>
+            <ul className="space-y-1.5">
+              {profile.certifications.map((c) => (
+                <li key={c.name}>
+                  {c.name} <span className="text-sm text-muted">· {c.issuer}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Reveal>
       </div>
     </Section>

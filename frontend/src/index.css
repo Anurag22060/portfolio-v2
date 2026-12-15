@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/fraunces/index.css';
 @import '@fontsource-variable/inter/index.css';
+@import '@fontsource-variable/caveat/index.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -77,3 +78,17 @@ dialog::backdrop { background: rgba(10, 8, 6, 0.6); backdrop-filter: blur(4px); 
   html { scroll-behavior: auto; }
   .animate-float, .animate-marquee, dialog[open] { animation: none; }
 }
+
+/* handwriting accents + paper grain */
+@theme inline { --font-hand: 'Caveat Variable', cursive; }
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.dark body::before { opacity: 0.07; }
+@keyframes fade { from { opacity: 0; } }

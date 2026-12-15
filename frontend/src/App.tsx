@@ -19,7 +19,7 @@ export default function App() {
       </a>
       <Header name={profile.fullName} />
       <main>
-        <Hero profile={profile} experience={experience} skills={skills} />
+        <Hero profile={profile} experience={experience} />
         <Projects projects={projects} />
         <Experience experience={experience} />
         <Skills skills={skills} />
@@ -27,7 +27,8 @@ export default function App() {
         <Contact profile={profile} />
       </main>
       <footer className="border-t border-line py-10 text-center text-sm text-muted">
-        © {YEAR} {profile.fullName}
+        <span className="font-hand text-2xl text-fg">thanks for stopping by</span>
+        <br />© {YEAR} {profile.fullName}
       </footer>
     </MotionConfig>
   )

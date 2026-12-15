@@ -53,20 +53,22 @@ export function Contact({ profile }: { profile: Profile }) {
   }
 
   return (
-    <Section id="contact" eyebrow="Contact" title="Let's talk about your next Java project.">
-      <div className="grid gap-12 lg:grid-cols-[2fr_3fr]">
+    <Section id="contact" no="05" title="Say hello">
+      <div className="space-y-14">
         <Reveal>
-          <p className="max-w-md text-lg text-muted">
-            Open to Java and full-stack roles. Send a message here or write directly, I read everything.
+          <p className="max-w-xl text-lg text-muted">
+            I'm looking for Java and full-stack work. The quickest way to reach me is email, or use the form below.
           </p>
-          <ul className="mt-8 space-y-3">
-            <li><a href={`mailto:${profile.email}`} className="text-lg underline-offset-4 hover:text-accent hover:underline">{profile.email}</a></li>
-            <li><a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer" className="text-muted underline-offset-4 hover:text-accent hover:underline">LinkedIn ↗</a></li>
-            <li><a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" className="text-muted underline-offset-4 hover:text-accent hover:underline">GitHub ↗</a></li>
-          </ul>
+          <a href={`mailto:${profile.email}`} className="mt-4 inline-block break-all font-serif text-3xl tracking-tight underline decoration-accent decoration-2 underline-offset-8 transition hover:text-accent sm:text-5xl">
+            {profile.email}
+          </a>
+          <p className="mt-6 flex gap-5 text-sm text-muted">
+            <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-line underline-offset-4 hover:text-accent">LinkedIn ↗</a>
+            <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-line underline-offset-4 hover:text-accent">GitHub ↗</a>
+          </p>
         </Reveal>
         <Reveal delay={0.1}>
-          <form onSubmit={submit} className="space-y-4 rounded-2xl border border-line bg-card p-6 sm:p-8" aria-describedby="form-status">
+          <form onSubmit={submit} className="max-w-2xl space-y-4" aria-describedby="form-status">
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block text-sm">
                 <span className="mb-1.5 block text-muted">Name</span>
@@ -89,7 +91,7 @@ export function Contact({ profile }: { profile: Profile }) {
               <button
                 type="submit"
                 disabled={state === 'sending'}
-                className="rounded-full bg-accent px-7 py-3 text-sm font-medium text-bg transition hover:brightness-110 disabled:opacity-60"
+                className="rounded-full bg-fg px-7 py-3 text-sm font-medium text-bg transition hover:bg-accent disabled:opacity-60"
               >
                 {state === 'sending' ? 'Sending…' : 'Send message'}
               </button>

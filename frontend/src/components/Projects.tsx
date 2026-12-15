@@ -1,57 +1,48 @@
 import { useEffect, useRef, useState } from 'react'
-import type { PointerEvent } from 'react'
 import type { Project } from '../types'
 import { ProjectCover } from './ProjectCover'
 import { Reveal } from './Reveal'
 import { Section } from './Section'
+import { Tilt } from './Tilt'
 
-const MAX_CHIPS = 5
-
-function Chips({ items, max }: { items: string[]; max?: number }) {
-  const shown = max ? items.slice(0, max) : items
+function Chips({ items }: { items: string[] }) {
   return (
     <ul className="flex flex-wrap gap-1.5">
-      {shown.map((t) => (
+      {items.map((t) => (
         <li key={t} className="rounded-full border border-line px-2.5 py-0.5 text-xs text-muted">{t}</li>
       ))}
-      {max && items.length > max && <li className="px-1 py-0.5 text-xs text-muted">+{items.length - max}</li>}
     </ul>
   )
 }
 
-function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
-  // Cursor-following spotlight: pure CSS variables, no re-render.
-  const move = (e: PointerEvent<HTMLElement>) => {
-    const r = e.currentTarget.getBoundingClientRect()
-    e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
-    e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`)
-  }
+function ProjectRow({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
+  const flip = index % 2 === 1
   return (
-    <article
-      onPointerMove={move}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card transition duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl hover:shadow-accent/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{ background: 'radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 60%)' }}
-      />
-      <ProjectCover project={project} className="aspect-[16/9] w-full" />
-      <div className="relative flex flex-1 flex-col gap-4 p-6">
-        <div>
-          <h3 className="font-serif text-2xl tracking-tight">
-            <button type="button" onClick={onOpen} className="text-left after:absolute after:inset-0 after:z-20 after:content-['']">
-              {project.name}
-            </button>
-          </h3>
-          <p className="mt-2 text-muted">{project.tagline}</p>
-        </div>
-        <Chips items={project.technologies} max={MAX_CHIPS} />
-        <div className="relative z-30 mt-auto flex items-center justify-between pt-2 text-sm">
-          <span className="text-accent">Details →</span>
+    <article className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+      <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
+        <Tilt className="rounded-2xl">
+          <button
+            type="button"
+            onClick={onOpen}
+            aria-label={`${project.name}: open details`}
+            className="block w-full overflow-hidden rounded-2xl border border-line bg-card shadow-2xl shadow-black/10"
+          >
+            <ProjectCover project={project} className="aspect-[16/9] w-full" />
+          </button>
+        </Tilt>
+      </div>
+      <div className={`lg:col-span-5 ${flip ? 'lg:order-1' : ''}`}>
+        <p className="font-hand text-3xl text-accent">project {index + 1}</p>
+        <h3 className="mt-1 font-serif text-3xl tracking-tight sm:text-4xl">{project.name}</h3>
+        <p className="mt-4 text-lg leading-relaxed text-muted">{project.tagline}</p>
+        <p className="mt-5 text-sm leading-relaxed text-muted/90">{project.technologies.slice(0, 7).join(' · ')}</p>
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+          <button type="button" onClick={onOpen} className="rounded-full bg-fg px-5 py-2.5 font-medium text-bg transition hover:bg-accent">
+            How it works
+          </button>
           {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="text-muted underline-offset-4 hover:text-accent hover:underline">
-              Live site ↗
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent">
+              Open the live site ↗
             </a>
           )}
         </div>
@@ -121,11 +112,11 @@ export function Projects({ projects }: { projects: Project[] }) {
   const [openSlug, setOpenSlug] = useState<string | null>(null)
   const open = projects.find((p) => p.slug === openSlug) ?? null
   return (
-    <Section id="projects" eyebrow="Selected work" title="Real projects, live and tested.">
-      <div className="grid gap-6 md:grid-cols-2">
+    <Section id="projects" no="01" title="Things I've built">
+      <div className="space-y-24 sm:space-y-32">
         {projects.map((p, i) => (
-          <Reveal key={p.slug} delay={(i % 2) * 0.1} className="h-full">
-            <ProjectCard project={p} onOpen={() => setOpenSlug(p.slug)} />
+          <Reveal key={p.slug}>
+            <ProjectRow project={p} index={i} onOpen={() => setOpenSlug(p.slug)} />
           </Reveal>
         ))}
       </div>

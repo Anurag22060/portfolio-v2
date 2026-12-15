@@ -5,44 +5,35 @@ import { Section } from './Section'
 
 export function Experience({ experience }: { experience: Exp[] }) {
   return (
-    <Section id="experience" eyebrow="Experience" title="Where I've worked, and how the role grew.">
-      <div className="space-y-6">
-        {experience.map((e, i) => (
-          <Reveal key={e.company} delay={i * 0.05}>
-            <article className="grid gap-6 rounded-2xl border border-line bg-card p-6 sm:p-8 md:grid-cols-[14rem_1fr]">
-              <div>
-                <h3 className="font-serif text-2xl tracking-tight">{e.company}</h3>
-                <p className="mt-1 text-sm text-muted">{e.kind === 'JOB' ? 'Full-time' : 'Internship'}</p>
-              </div>
-              <div>
-                <ol className="relative space-y-5 border-l border-line pl-6">
-                  {e.roles.map((r, idx) => {
-                    const current = r.endDate === null
-                    return (
-                      <li key={r.title + r.startDate} className="relative">
-                        <span
-                          aria-hidden="true"
-                          className={`absolute top-1.5 -left-[1.9rem] size-2.5 rounded-full border-2 ${current ? 'border-accent bg-accent' : 'border-line bg-card'}`}
-                        />
-                        <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                          <span className={`font-medium ${idx === 0 ? '' : 'text-fg/90'}`}>{r.title}</span>
-                          {current && <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs text-accent">Current</span>}
-                        </p>
-                        <p className="text-sm text-muted">
-                          {formatMonth(r.startDate)} – {formatMonth(r.endDate)}
-                        </p>
-                      </li>
-                    )
-                  })}
-                </ol>
-                {e.bullets.length > 0 && (
-                  <ul className="mt-6 space-y-2 text-muted">
-                    {e.bullets.map((b) => (
-                      <li key={b} className="flex gap-3"><span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />{b}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
+    <Section id="experience" no="02" title="Where I've worked">
+      <div className="divide-y divide-line">
+        {experience.map((e) => (
+          <Reveal key={e.company}>
+            <article className="py-9 first:pt-0">
+              <h3 className="font-serif text-2xl tracking-tight sm:text-3xl">
+                {e.company}
+                <span className="ml-3 align-middle font-sans text-sm font-normal text-muted">
+                  {e.kind === 'JOB' ? '' : 'internship'}
+                </span>
+              </h3>
+              <ol className="mt-5 space-y-3">
+                {e.roles.map((r) => (
+                  <li key={r.title + r.startDate} className="grid gap-x-8 gap-y-0.5 sm:grid-cols-[11rem_1fr]">
+                    <span className="text-sm text-muted tabular-nums">
+                      {formatMonth(r.startDate)} – {formatMonth(r.endDate)}
+                    </span>
+                    <span>
+                      {r.title}
+                      {r.endDate === null && <span className="ml-2 font-hand text-xl text-accent">← now</span>}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              {e.bullets.length > 0 && (
+                <ul className="mt-6 max-w-2xl list-disc space-y-2 pl-5 text-muted marker:text-accent">
+                  {e.bullets.map((b) => <li key={b}>{b}</li>)}
+                </ul>
+              )}
             </article>
           </Reveal>
         ))}
