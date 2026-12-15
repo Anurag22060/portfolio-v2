@@ -1,75 +1,63 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/fraunces/full.css';
+@import '@fontsource-variable/fraunces/index.css';
 @import '@fontsource-variable/inter/index.css';
-@import '@fontsource-variable/caveat/index.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/*
- * Colour is applied per "band" (a full-width section): each band sets its own background,
- * text, muted, line, card and accent colours, so the page reads as a sequence of coloured
- * sheets instead of one flat screen. Dark mode only changes the paper band.
- */
 :root {
-  --tomato: #ff5a24;
-  --butter: #ffcf3f;
-  --teal: #1f6f64;
-  --ink: #1b1713;
-  --cream: #fff3dc;
+  --bg: #f7f6f3;
+  --alt: #efede8;
+  --fg: #15191c;
+  --muted: #5b6269;
+  --line: #dedcd6;
+  --card: #ffffff;
+  --accent: #1f6f68;
+  --on-accent: #ffffff;
+  color-scheme: light;
 }
-.band-paper { --bg: #f4ecdc; --fg: #1b1713; --muted: #6a5d4c; --line: #d8ccb3; --card: #fffaf0; --accent: #d9400f; }
-.dark .band-paper { --bg: #1d1914; --fg: #f4ecdc; --muted: #ac9f8c; --line: #342d24; --card: #26201a; --accent: #ff7a4a; }
-.band-ink { --bg: #14110e; --fg: #f4ecdc; --muted: #b5a995; --line: #382f26; --card: #1f1a15; --accent: #ff7a4a; }
-.band-tomato { --bg: #ff5a24; --fg: #1b1713; --muted: #3d1a0b; --line: rgba(27, 23, 19, 0.35); --card: #fff3dc; --accent: #fff3dc; }
-.band-butter { --bg: #ffcf3f; --fg: #1b1713; --muted: #4a3b0c; --line: rgba(27, 23, 19, 0.28); --card: #fff8dc; --accent: #c2310a; }
-.band-teal { --bg: #1f6f64; --fg: #fff3dc; --muted: #cfe5de; --line: rgba(255, 243, 220, 0.3); --card: #fff3dc; --accent: #ffcf3f; }
-[class*='band-'] { background: var(--bg); color: var(--fg); transition: background-color 0.3s, color 0.3s; }
+.dark {
+  --bg: #0f1214;
+  --alt: #13171a;
+  --fg: #eceae5;
+  --muted: #9aa1a7;
+  --line: #262c30;
+  --card: #161a1d;
+  --accent: #5fcfc2;
+  --on-accent: #0f1214;
+  color-scheme: dark;
+}
 
 @theme inline {
   --font-serif: 'Fraunces Variable', Georgia, serif;
   --font-sans: 'Inter Variable', system-ui, sans-serif;
-  --font-hand: 'Caveat Variable', cursive;
   --color-bg: var(--bg);
+  --color-alt: var(--alt);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-card: var(--card);
   --color-accent: var(--accent);
-  --color-accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
-  --color-tomato: var(--tomato);
-  --color-butter: var(--butter);
-  --color-ink: var(--ink);
-  --color-cream: var(--cream);
+  --color-on-accent: var(--on-accent);
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; color-scheme: light; }
-html.dark { color-scheme: dark; }
-body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; background: #14110e; }
-/* chunky, slightly quirky display type */
-.display { font-family: var(--font-serif); font-weight: 650; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 96; letter-spacing: -0.02em; }
-::selection { background: var(--ink); color: var(--cream); }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s, color 0.3s;
 }
+.display { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.02em; }
+::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
-@keyframes spin-slow { to { transform: rotate(360deg); } }
-@keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(0.98); } }
 @keyframes fade { from { opacity: 0; } }
-.animate-spin-slow { animation: spin-slow 22s linear infinite; }
-.animate-marquee { animation: marquee 32s linear infinite; }
 dialog[open] { animation: pop 0.28s ease-out; }
-dialog::backdrop { background: rgba(10, 8, 6, 0.65); backdrop-filter: blur(4px); }
+dialog::backdrop { background: rgba(8, 10, 12, 0.6); backdrop-filter: blur(4px); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animate-spin-slow, .animate-marquee, dialog[open] { animation: none; }
+  dialog[open] { animation: none; }
 }

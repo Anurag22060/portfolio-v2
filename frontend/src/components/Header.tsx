@@ -41,7 +41,7 @@ function ThemeToggle() {
 export function Header({ name }: { name: string }) {
   const [open, setOpen] = useState(false)
   return (
-    <header className="band-paper sticky top-0 z-40 border-b-2 border-ink/90 dark:border-line">
+    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <a href="#top" className="display text-xl">
           {name}<span className="text-accent">.</span>

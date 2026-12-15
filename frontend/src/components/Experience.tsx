@@ -1,17 +1,16 @@
 import { formatMonth } from '../lib'
 import type { Experience as Exp } from '../types'
 import { Reveal } from './Reveal'
-import { Squiggle } from './Doodles'
 import { Section } from './Section'
 
 export function Experience({ experience }: { experience: Exp[] }) {
   return (
-    <Section id="experience" no="2" title="Where I've worked" band="ink" decor={<Squiggle className="absolute top-20 right-8 hidden w-40 text-accent sm:block" />}>
+    <Section id="experience" no="02" title="Experience" alt>
       <div className="divide-y divide-line">
         {experience.map((e) => (
           <Reveal key={e.company}>
             <article className="py-9 first:pt-0">
-              <h3 className="display text-3xl sm:text-4xl">
+              <h3 className="display text-2xl sm:text-3xl">
                 {e.company}
                 <span className="ml-3 align-middle font-sans text-sm font-normal text-muted">
                   {e.kind === 'JOB' ? '' : 'internship'}
@@ -25,7 +24,7 @@ export function Experience({ experience }: { experience: Exp[] }) {
                     </span>
                     <span>
                       {r.title}
-                      {r.endDate === null && <span className="ml-2 font-hand text-2xl text-accent">← now</span>}
+                      {r.endDate === null && <span className="ml-2 text-xs font-medium tracking-wide text-accent uppercase">Current</span>}
                     </span>
                   </li>
                 ))}

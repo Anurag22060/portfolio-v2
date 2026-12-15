@@ -4,7 +4,7 @@ import { Section } from './Section'
 
 export function Education({ profile }: { profile: Profile }) {
   return (
-    <Section id="education" no="4" title="School & certificates" band="paper">
+    <Section id="education" no="04" title="Education" alt>
       <div className="divide-y divide-line">
         {profile.education.map((e) => (
           <Reveal key={e.title}>
@@ -14,7 +14,7 @@ export function Education({ profile }: { profile: Profile }) {
                 <h3 className="font-medium">{e.title}</h3>
                 <p className="text-sm text-muted">{e.institution}</p>
               </div>
-              {e.score && <span className="inline-block h-fit -rotate-3 rounded-full border-2 border-accent px-4 py-1 font-hand text-2xl leading-tight text-accent">{e.score}</span>}
+              {e.score && <span className="font-medium text-accent tabular-nums">{e.score}</span>}
             </div>
           </Reveal>
         ))}

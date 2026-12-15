@@ -12,8 +12,8 @@ const LAYERS = [
   { label: 'Database', sub: 'PostgreSQL · Flyway' },
 ] as const
 
-// The hero band is always tomato, so the object uses a fixed palette that pops against it.
-const COLORS = { ui: '#ffcf3f', api: '#1b1713', db: '#fff3dc', detail: '#1b1713', apiDetail: '#fff3dc' }
+// Mid-tone palette that reads on both the light and dark theme.
+const COLORS = { ui: '#1f8a80', api: '#262c31', db: '#b4b0a6', detail: '#f4f2ed', apiDetail: '#f4f2ed' }
 type Colors = typeof COLORS
 
 function Slab({ color, children }: { color: string; children?: React.ReactNode }) {
@@ -67,11 +67,11 @@ function Layer({ index, gap, open, colors }: { index: number; gap: React.RefObje
       )}
       <Html position={[2.35, 0, 0]} style={{ pointerEvents: 'none' }} zIndexRange={[10, 0]}>
         <div
-          className="font-sans text-sm font-semibold whitespace-nowrap text-ink transition-all duration-500"
+          className="font-sans text-sm font-medium whitespace-nowrap text-fg transition-all duration-500"
           style={{ opacity: open ? 1 : 0, transform: `translateX(${open ? 0 : -8}px)` }}
         >
-          <span className="font-hand text-3xl text-ink">{LAYERS[index].label}</span>
-          <span className="ml-2 text-ink/80">{LAYERS[index].sub}</span>
+          <span className="font-semibold text-accent">{LAYERS[index].label}</span>
+          <span className="ml-2 text-muted">{LAYERS[index].sub}</span>
         </div>
       </Html>
     </group>
@@ -111,7 +111,7 @@ export default function StackScene({ active, reduced, coarse }: { active: boolea
     >
       <ambientLight intensity={0.9} />
       <directionalLight position={[5, 9, 6]} intensity={2.4} />
-      <directionalLight position={[-6, 2, -4]} intensity={0.7} color="#fff0d6" />
+      <directionalLight position={[-6, 2, -4]} intensity={0.7} color="#dfeeea" />
       <Stack colors={colors} animate={!reduced} />
       <OrbitControls
         enableZoom={false}

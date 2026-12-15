@@ -59,11 +59,8 @@ export function HeroScene() {
           </Suspense>
         )}
       </div>
-      <p className="pointer-events-none absolute right-2 bottom-2 flex items-center gap-2 font-hand text-2xl text-ink sm:right-8">
-        <svg width="44" height="30" viewBox="0 0 44 30" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-          <path d="M42 26C28 28 10 22 4 6M4 6l-1 9M4 6l9 3" />
-        </svg>
-        {coarse ? 'tap to pull it apart' : 'drag me, hover to pull apart'}
+      <p className="pointer-events-none absolute right-2 bottom-2 text-xs text-muted sm:right-8">
+        {coarse ? 'Tap to separate the layers' : 'Drag to rotate · hover to separate the layers'}
       </p>
     </div>
   )
